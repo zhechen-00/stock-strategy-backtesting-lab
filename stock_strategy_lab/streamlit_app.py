@@ -4,8 +4,8 @@ import streamlit as st
 import yfinance as yf
 
 # Section 2: Set the browser tab name and show the website introduction.
-st.set_page_config(page_title="股票買進並持有回測")
-st.title("股票買進並持有回測", anchor=False)
+st.set_page_config(page_title="BUY AND HOLD")
+st.title("BUY AND HOLD", anchor=False)
 st.write("使用近五年的歷史資料，觀察買進並持有的投資表現。")
 
 # Section 3: Match the Chinese asset names with Yahoo Finance tickers.
@@ -51,11 +51,11 @@ max_drawdown = (portfolio / portfolio.cummax() - 1).min() * 100
 # Section 7: Display portfolio results and an interactive line chart.
 st.subheader("買進並持有回測結果", anchor=False)
 st.write(f"資料期間：{prices.index[0].date()} 至 {prices.index[-1].date()}")
-st.write(f"初始資產：{initial_value:,.0f} 單位")
-st.write(f"最終資產：{portfolio.iloc[-1]:,.0f} 單位")
+st.write(f"初始資產：新台幣 {initial_value:,.0f} 元")
+st.write(f"模擬最終資產：新台幣 {portfolio.iloc[-1]:,.0f} 元")
 st.write(f"累積報酬率：{total_return:.2f}%")
 st.write(f"最大回撤：{max_drawdown:.2f}%")
-st.line_chart(portfolio.rename("資產價值"))
+st.line_chart(portfolio.rename("資產價值（新台幣元）"))
 
 # Section 8: Explain data sources and the limits of this simulation.
 st.caption("資料來源：Yahoo Finance，約五年的每週歷史價格。"
@@ -65,4 +65,5 @@ if stocks[choice] in ("^GSPC", "^SOX"):
     st.caption("此結果為指數價格模擬，指數本身無法直接買進，且未包含股息再投資。")
 if stocks[choice] == "00631L.TW":
     st.caption("00631L 的目標是追蹤標的指數每日約兩倍報酬，不代表長期報酬固定為兩倍。")
+st.caption("美股及美股指數以固定匯率假設換算為新台幣等值，未反映實際匯率變動。")
 st.caption("僅供課堂學習，不構成投資建議；歷史績效不代表未來表現。")
