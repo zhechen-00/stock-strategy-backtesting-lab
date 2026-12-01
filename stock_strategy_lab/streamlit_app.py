@@ -6,7 +6,6 @@ import yfinance as yf
 # Section 2: Set the page title.
 st.set_page_config(page_title="BUY AND HOLD")
 st.title("BUY AND HOLD", anchor=False)
-st.write("用近五年的歷史資料，觀察買進並持有的投資績效。")
 
 # Section 3: Let the user choose an asset and starting amount.
 stocks = {
