@@ -17,7 +17,7 @@ stocks = {
 }
 choice = st.selectbox("Choose an investment", list(stocks))
 
-# Section 4: Download five years of weekly adjusted prices.
+# Section 4: Download five years of weekly prices (ETF-adjusted where available).
 # Cache results for one hour so repeated visits are faster.
 @st.cache_data(ttl=3600)
 def load_prices(ticker):
@@ -59,7 +59,8 @@ st.line_chart(portfolio.rename("Portfolio value"))
 # Section 8: Explain data sources and limitations.
 st.caption("Data: Yahoo Finance, approximately five years of weekly prices. "
            "ETF prices are adjusted where data are available. "
-           "No transaction costs, taxes, or exchange-rate changes are included.")
+           "No transaction costs, taxes, or exchange-rate changes are included. "
+           "Weekly observations may miss deeper declines between observations.")
 if stocks[choice] in ("^GSPC", "^SOX"):
     st.caption("This is an index-price simulation, not a directly investable product. "
                "The index results do not include reinvested dividends.")
