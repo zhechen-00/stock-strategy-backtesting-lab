@@ -64,7 +64,7 @@ portfolio, total_return, max_drawdown, up_rate = calculate_performance(
 st.subheader("績效", anchor=False)
 st.write(f"資料期間：{prices.index[0].date()} 至 {prices.index[-1].date()}")
 st.write(f"初始資產：{initial_value:,.0f} 單位")
-st.write(f"模擬最終資產：新台幣 {portfolio.iloc[-1]:,.0f} 元")
+st.write(f"模擬最終資產：{portfolio.iloc[-1]:,.0f} 單位")
 st.write(f"累積報酬率：{total_return:.2f}%")
 st.write(f"最大回撤：{max_drawdown:.2f}%")
 st.write(f"上漲週比例：{up_rate:.2f}%")
