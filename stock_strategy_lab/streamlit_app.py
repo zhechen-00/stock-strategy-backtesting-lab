@@ -49,7 +49,7 @@ total_return = (portfolio.iloc[-1] / initial_value - 1) * 100
 max_drawdown = (portfolio / portfolio.cummax() - 1).min() * 100
 
 # Section 7: Display portfolio results and an interactive line chart.
-st.subheader("買進並持有回測結果", anchor=False)
+st.subheader("績效", anchor=False)
 st.write(f"資料期間：{prices.index[0].date()} 至 {prices.index[-1].date()}")
 st.write(f"初始資產：新台幣 {initial_value:,.0f} 元")
 st.write(f"模擬最終資產：新台幣 {portfolio.iloc[-1]:,.0f} 元")
