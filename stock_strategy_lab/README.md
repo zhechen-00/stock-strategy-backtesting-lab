@@ -1,4 +1,4 @@
-# Stock BUY AND HOLD Backtesting Lab
+# Stock BUY AND HOLD
 
 A beginner-friendly, deployed Python web application showing a hypothetical five-year Buy and Hold investment.
 
