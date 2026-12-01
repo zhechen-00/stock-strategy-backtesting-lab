@@ -1,19 +1,30 @@
 # Stock Strategy Backtesting Lab
 
-A beginner-friendly Python Streamlit website demonstrating Buy and Hold using historical prices.
+A beginner-friendly, deployed Python web application showing a hypothetical five-year Buy and Hold investment.
+
+Public website: https://stock-strategy-backtesting-lab-m6l6dmbgcid7zizehezhz8.streamlit.app
+
+## Purpose
+
+Explore the relationship between investment return and downside risk. Particularly, users can inspect 0050 (Taiwan 50 ETF) and 00631L (daily 2x leveraged ETF) individually using the same three indicators.
 
 ## Assets
-0050, 00631L, S&P 500, QQQ, and Philadelphia Semiconductor Index.
 
-## What it does
-Select one asset. The website retrieves approximately five years of weekly prices from Yahoo Finance, assumes 10,000 units invested at the beginning, and displays final portfolio value, total return, maximum drawdown, and a line chart.
+0050, 00631L, S&P 500 Index, QQQ ETF, and Philadelphia Semiconductor Index (SOX).
 
-## How to run
+## Features
+
+Select one asset to see its actual available historical dates, hypothetical initial investment value of 10,000 units, final portfolio value, total return, maximum drawdown, and a line chart.
+
+## Method
+
+yfinance retrieves approximately five years of weekly prices from Yahoo Finance. pandas is used for calculations. The initial investment is held without trading, additional deposits, or withdrawals. ETF prices are adjusted where available. Index price simulations do not represent directly investable products and exclude dividend reinvestment. Transaction fees, taxes, and FX are excluded. No predictive model is used.
+
+## Run locally
+
 ```bash
 pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-Public app: https://stock-strategy-backtesting-lab-m6l6dmbgcid7zizehezhz8.streamlit.app
-
-Data source: Yahoo Finance. Price-based educational simulation, without fees, taxes, or exchange-rate effects. The two indices are not directly investable.
+The eight numbered sections in streamlit_app.py explain the purpose of each part.
