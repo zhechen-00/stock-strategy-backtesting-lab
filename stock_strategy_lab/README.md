@@ -10,13 +10,6 @@ The website uses Yahoo Finance data and starts with 10,000 units. After choosing
 
 I used Python, yfinance, pandas, and Streamlit. The code is in `streamlit_app.py`, with short comments explaining each part.
 
-To run it on a computer:
-
-```bash
-pip install -r requirements.txt
-streamlit run streamlit_app.py
-```
-
 This is a simple learning project. It does not include fees, taxes, or currency changes. 
 
 S&P 500 and SOX are index-price simulations, not investments that can be bought directly. Also, 00631L aims for twice the 【daily】 index return.
