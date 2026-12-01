@@ -1,30 +1,20 @@
 # Stock BUY AND HOLD
 
-A beginner-friendly, deployed Python web application showing a hypothetical five-year Buy and Hold investment.
+This is my Python final bonus project. I am interested in stock investing, so I made a simple website to see what would happen if I bought an investment about five years ago and kept holding it.
 
-Public website: https://stock-strategy-backtesting-lab-m6l6dmbgcid7zizehezhz8.streamlit.app
+Website: https://stock-strategy-backtesting-lab-m6l6dmbgcid7zizehezhz8.streamlit.app/
 
-## Purpose
+I included five choices: 0050, 00631L, S&P 500, QQQ, and SOX.
 
-Explore the relationship between investment return and downside risk. Particularly, users can inspect 0050 (Taiwan 50 ETF) and 00631L (daily 2x leveraged ETF) individually using the same three indicators.
+The website uses Yahoo Finance data and starts with a hypothetical 10,000 units. After choosing an investment, it shows the final value, total return, maximum drawdown, and a line chart.
 
-## Assets
+I used Python, yfinance, pandas, and Streamlit. The code is in `streamlit_app.py`, with short comments explaining each part.
 
-0050, 00631L, S&P 500 Index, QQQ ETF, and Philadelphia Semiconductor Index (SOX).
-
-## Features
-
-Select one asset to see its actual available historical dates, hypothetical initial investment value of 10,000 units, final portfolio value, total return, maximum drawdown, and a line chart.
-
-## Method
-
-yfinance retrieves approximately five years of weekly prices from Yahoo Finance. pandas is used for calculations. The initial investment is held without trading, additional deposits, or withdrawals. ETF prices are adjusted where available. Index price simulations do not represent directly investable products and exclude dividend reinvestment. Transaction fees, taxes, and FX are excluded. No predictive model is used.
-
-## Run locally
+To run it on a computer:
 
 ```bash
 pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-The eight numbered sections in streamlit_app.py explain the purpose of each part.
+This is a simple learning project. It does not include fees, taxes, or currency changes. S&P 500 and SOX are index-price simulations, not investments that can be bought directly. Also, 00631L aims for twice the *daily* index return, not twice the long-term return.
