@@ -4,7 +4,7 @@ import streamlit as st
 import yfinance as yf
 
 # Section 2: Show the project title and explain its purpose.
-st.title("Stock Strategy Backtesting Lab")
+st.title("Stock BUY AND HOLD Backtesting Lab")
 st.write("Explore five years of investment performance using Buy and Hold.")
 
 # Section 3: Match each investment name with its Yahoo Finance ticker.
