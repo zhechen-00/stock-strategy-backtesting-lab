@@ -18,7 +18,7 @@ stocks = {
 }
 choice = st.selectbox("選擇投資標的", list(stocks))
 initial_value = st.number_input(
-    "初始資產（新台幣元）", min_value=1000, value=10000, step=1000
+    "初始資產（單位）", min_value=1000, value=10000, step=1000
 )
 
 # Section 4: Download weekly closing prices and remove missing values.
@@ -64,7 +64,7 @@ portfolio, total_return, max_drawdown, up_rate = calculate_performance(
 # Section 7: Show results and an interactive chart.
 st.subheader("績效", anchor=False)
 st.write(f"資料期間：{prices.index[0].date()} 至 {prices.index[-1].date()}")
-st.write(f"初始資產：新台幣 {initial_value:,.0f} 元")
+st.write(f"初始資產：{initial_value:,.0f} 單位")
 st.write(f"模擬最終資產：新台幣 {portfolio.iloc[-1]:,.0f} 元")
 st.write(f"累積報酬率：{total_return:.2f}%")
 st.write(f"最大回撤：{max_drawdown:.2f}%")
