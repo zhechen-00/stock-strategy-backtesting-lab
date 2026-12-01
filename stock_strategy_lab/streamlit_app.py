@@ -66,4 +66,4 @@ if stocks[choice] in ("^GSPC", "^SOX"):
 if stocks[choice] == "00631L.TW":
     st.caption("00631L 的目標是追蹤標的指數每日約兩倍報酬，不代表長期報酬固定為兩倍。")
 st.caption("美股模擬報酬未計匯率變動，非實際新台幣報酬。")
-st.caption("僅供課堂學習，不構成投資建議；歷史績效不代表未來表現。")
+st.caption("醫學一 董哲誠 B15401071")
