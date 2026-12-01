@@ -73,8 +73,7 @@ st.line_chart(portfolio.rename("資產價值（新台幣元）"))
 
 # Section 8: Describe the data and limitations.
 st.caption("資料來源：Yahoo Finance，約五年的每週歷史價格。"
-           "ETF 使用資料來源提供的調整後價格；未計交易成本、稅金及匯率變動。"
-           "最大回撤僅根據每週價格計算；上漲週比例不是交易勝率。")
+           "ETF 使用資料來源提供的調整後價格；未計交易成本。")
 if stocks[choice] in ("^GSPC", "^SOX"):
     st.caption("此結果為指數價格模擬，指數本身無法直接買進，且未包含股息再投資。")
 if stocks[choice] == "00631L.TW":
