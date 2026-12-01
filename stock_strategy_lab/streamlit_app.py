@@ -3,8 +3,9 @@ import pandas as pd
 import streamlit as st
 import yfinance as yf
 
-# Section 2: Show the project title and explain its purpose.
-st.title("Stock BUY AND HOLD Backtesting Lab")
+# Section 2: Set the browser tab name and show a clean title.
+st.set_page_config(page_title="Stock BUY AND HOLD")
+st.title("Stock BUY AND HOLD", anchor=False)
 st.write("Explore five years of investment performance using Buy and Hold.")
 
 # Section 3: Match each investment name with its Yahoo Finance ticker.
