@@ -1,13 +1,12 @@
-# Section 1: Import tools for data and the website.
 import pandas as pd
 import streamlit as st
 import yfinance as yf
 
-# Section 2: Set the page title.
+
 st.set_page_config(page_title="BUY AND HOLD")
 st.title("BUY AND HOLD", anchor=False)
 
-# Section 3: Let the user choose an asset and starting amount.
+
 stocks = {
     "0050－元大台灣50 ETF": "0050.TW",
     "00631L－元大台灣50正2 ETF": "00631L.TW",
@@ -20,7 +19,6 @@ initial_value = st.number_input(
     "初始資產（單位）", min_value=1000, value=10000, step=1000
 )
 
-# Section 4: Download weekly closing prices and remove missing values.
 @st.cache_data(ttl=3600)
 def load_prices(ticker):
     data = yf.download(ticker, period="5y", interval="1wk",
@@ -32,7 +30,6 @@ def load_prices(ticker):
         close = close.iloc[:, 0]
     return pd.to_numeric(close, errors="coerce").dropna()
 
-# Section 5: Check data before calculating.
 try:
     prices = load_prices(stocks[choice])
     if len(prices) < 2 or (prices <= 0).any():
@@ -42,7 +39,6 @@ except Exception:
     st.error("無法下載歷史資料，請稍後再試。")
     st.stop()
 
-# Section 6: Calculate returns, drawdown, and the percentage of rising weeks.
 def calculate_performance(prices, money):
     portfolio = money * prices / prices.iloc[0]
     total_return = (portfolio.iloc[-1] / money - 1) * 100
@@ -60,7 +56,6 @@ portfolio, total_return, max_drawdown, up_rate = calculate_performance(
     prices, initial_value
 )
 
-# Section 7: Show results and an interactive chart.
 st.subheader("績效", anchor=False)
 st.write(f"資料期間：{prices.index[0].date()} 至 {prices.index[-1].date()}")
 st.write(f"初始資產：{initial_value:,.0f} 單位")
@@ -70,7 +65,6 @@ st.write(f"最大回撤：{max_drawdown:.2f}%")
 st.write(f"上漲週比例：{up_rate:.2f}%")
 st.line_chart(portfolio.rename("資產價值（新台幣元）"))
 
-# Section 8: Describe the data and limitations.
 st.caption("資料來源：Yahoo Finance，五年的每週歷史價格。未計交易成本。")
 if stocks[choice] in ("^GSPC", "^SOX"):
     st.caption("此結果為指數價格模擬，指數本身無法直接買進，且未包含股息再投資。")
